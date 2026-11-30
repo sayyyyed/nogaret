@@ -1,5 +1,6 @@
 ---
 import { socialLinks } from '../../data/site';
+import Tooltip from '../Tooltip';
 
 const socialIcons = {
   github: 'github',
@@ -24,16 +25,15 @@ const socialIcons = {
     </div>
     <div class="mt-4 flex flex-wrap items-center justify-center gap-2 border-y border-[var(--hairline-soft)] py-3" aria-label="Profile links">
       {socialLinks.map((link) => (
+        <Tooltip id={`profile-tooltip-${link.platform}`} text={link.label}>
         <a
           class={`group relative grid size-11 place-items-center rounded-full border border-[var(--hairline-soft)] text-[var(--ash)] transition-[background-color,border-color,color,transform] duration-500 ease-[var(--motion)] hover:-translate-y-0.5 hover:border-[var(--hairline)] hover:bg-[var(--surface-card)] focus-visible:-translate-y-0.5 focus-visible:border-[var(--hairline)] focus-visible:bg-[var(--surface-card)] ${link.platform}-logo`}
           href={link.href}
           aria-label={link.label}
+          aria-describedby={`profile-tooltip-${link.platform}`}
           target="_blank"
           rel="noreferrer noopener"
         >
-          <span class="pointer-events-none absolute bottom-[calc(100%+0.45rem)] left-1/2 z-10 -translate-x-1/2 translate-y-1 rounded-full bg-[var(--ink)] px-2.5 py-1.5 text-xs font-bold leading-none text-white opacity-0 transition-[opacity,transform] duration-500 ease-[var(--motion)] group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
-            {link.label}
-          </span>
           <span class="grid size-6 place-items-center" aria-hidden="true">
             {socialIcons[link.platform] === 'github' && (
               <svg class="size-[21px] fill-current" viewBox="0 0 24 24">
@@ -58,6 +58,7 @@ const socialIcons = {
             )}
           </span>
         </a>
+        </Tooltip>
       ))}
     </div>
   </div>
