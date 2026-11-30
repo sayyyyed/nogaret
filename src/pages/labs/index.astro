@@ -12,6 +12,7 @@ const entries = sortByDateDescending((await getCollectionIfNotEmpty('labs')).fil
 <BaseLayout title="Labs" description="Interactive experiments and prototype applications.">
   <SectionHero title="Labs" description="AI experiments, LLM demos, visualizations, prototype apps, learning tools, and data explorations." />
   <section class="grid-list">
+    <ContentCard eyebrow="Design system" title="Desain Komponen" description="Showcase interaktif untuk komponen UI, state, dan animasinya." href="/labs/desain-komponen/" tags={['UI/UX', 'Atomic design']} />
     {entries.map((entry) => (
       <ContentCard eyebrow={entry.data.labType} title={entry.data.title} description={entry.data.description} href={collectionPath('labs', entry.id)} tags={entry.data.technology} />
     ))}
