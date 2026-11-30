@@ -114,42 +114,6 @@
     }
   }
 
-  const bentoNotes = document.querySelectorAll('.home-note');
-  bentoNotes.forEach((note, i) => {
-    const arrow = note.querySelector('.bento-arrow');
-    const svg = arrow?.querySelector('svg');
-    const h2 = note.querySelector('h2');
-    const p = note.querySelector('p');
-    const span = note.querySelector('span');
-    const mascot = note.querySelector('.mascot-svg path[fill="#f7a501"]');
-
-    if (!arrow || !svg) return;
-
-    gsap.set(arrow, { scale: 0.8, autoAlpha: 0, x: -15, y: 15 });
-
-    const tlNote = gsap.timeline({ paused: true, defaults: { ease: 'back.out(1.7)', duration: 0.4 } });
-    const tilt = i % 2 === 0 ? 1.5 : -1.5;
-
-    tlNote.to(note, { backgroundColor: 'var(--primary)', borderColor: 'var(--primary)', rotation: tilt, scale: 1.02, color: 'var(--ink)' }, 0)
-      .to([h2, p, span], { color: 'var(--ink)' }, 0)
-      .to(arrow, { scale: 1, autoAlpha: 1, backgroundColor: 'var(--ink)', color: 'var(--primary)', x: 0, y: 0 }, 0);
-
-    if (mascot) {
-      tlNote.to(mascot, { fill: '#ffffff' }, 0);
-    }
-
-    note.addEventListener('mouseenter', () => tlNote.play());
-    note.addEventListener('mouseleave', () => tlNote.reverse());
-    note.addEventListener('focus', () => tlNote.play());
-    note.addEventListener('blur', () => tlNote.reverse());
-
-    const tlArrow = gsap.timeline({ paused: true, defaults: { ease: 'power2.out', duration: 0.2 } });
-    tlArrow.to(arrow, { scale: 1.25, rotation: 15, backgroundColor: '#ffffff', color: 'var(--ink)' });
-
-    arrow.addEventListener('mouseenter', () => tlArrow.play());
-    arrow.addEventListener('mouseleave', () => tlArrow.reverse());
-  });
-
   if (!motionQuery.matches) {
     const contactHero = document.querySelector('.contact-hero');
     if (contactHero) {

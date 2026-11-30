@@ -43,9 +43,6 @@ const pageTitle = title === site.name ? site.name : `${title} | ${site.name}`;
         <div class="nav-links desktop-nav">
           {primaryNavigation.map((item) => <a href={item.href}>{item.label}</a>)}
         </div>
-        <div class="nav-actions">
-          <a class="nav-cta" href="/contact/">Get started</a>
-        </div>
         <button class="nav-toggle mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-nav-toggle>
           <span data-line-top></span>
           <span data-line-bottom></span>
@@ -62,10 +59,7 @@ const pageTitle = title === site.name ? site.name : `${title} | ${site.name}`;
     </main>
     {!hideFooter && (
       <footer class="site-footer">
-        <div class="footer-info">
-          <p class="footer-description">{site.description}</p>
-          <a class="footer-email" href="mailto:aamirhassansayyed@gmail.com">aamirhassansayyed@gmail.com</a>
-        </div>
+        <a class="footer-email" href="mailto:aamirhassansayyed@gmail.com">aamirhassansayyed@gmail.com</a>
         <p class="footer-copy">&copy; {new Date().getFullYear()}</p>
       </footer>
     )}
