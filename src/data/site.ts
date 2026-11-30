@@ -12,7 +12,6 @@ export const primaryNavigation = [
   { label: 'Notes', href: '/notes/' },
   { label: 'Projects', href: '/projects/' },
   { label: 'Labs', href: '/labs/' },
-  { label: 'Visualizations', href: '/visualizations/' },
 ];
 
 export const secondaryNavigation = [
